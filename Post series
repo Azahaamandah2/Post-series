@@ -1,0 +1,542 @@
+
+<hr/>
+<h3>Post Series</h3>
+<hr/>
+  <style>
+    form {margin-bottom: 20px;}
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;}
+	input {
+      width: 100%;
+      height: 50px;
+      resize: vertical;
+      font-size: 12px;
+      padding: 5px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+      border: 5px solid #00D3FF;
+      border-radius: 15px;
+      background-color: #fff;
+      color: #222;
+      cursor: pointer;
+    }
+    input::placeholder {
+      color: #333;}
+    button {
+      padding: 10px 50px;
+      margin: 5px 0;
+      font-size: 16px;
+      background-color: #00C7FF;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 15px;
+      border: 3px solid #00D3FF;}
+	button:hover {
+      background-color: #45a049;}
+	textarea {
+      width: 100%;
+      height: 200px;
+      resize: vertical;
+      font-size: 14px;
+      padding: 5px;
+      box-sizing: border-box;
+      border: 3px dashed #00D3FF;
+      border-radius: 4px;
+      background-color: #f9f9f9;}
+	.btn-group {
+      display: flex;
+      justify-content: space-between;}
+	input#gambar {
+      font-size: 12px;}
+  </style>
+  <h2>Generate Post Series Manga & Novel</h2>
+<p>Catatan penting:gambar harus wajib dari blogger bukan dari web lain</p>
+  <form id="form">
+ <label for="gambar">Link Gambar:</label>
+    <input type="text" id="gambar" placeholder="Upload dulu diblogger!!, ambil linknya dan letakan disini"><br><br>
+<label for="chapter">Chapter:</label>
+    <input type="text" id="chapter" placeholder="01-?"><br><br>
+    <label for="tags">Tags:</label>
+    <input type="text" id="tags" placeholder="Masukkan tags disini"><br><br>
+    <label for="spoiler">Spoiler:</label>
+    <textarea id="spoiler" placeholder="Masukkan spoiler disini (Jangan terlalu panjang)"></textarea><br><br>
+       <label for="author0">Author:</label>
+    <input type="text" id="author0" placeholder="Masukan nama Author disini"><br><br> 
+    <label for="ilustrator">Artist:</label>
+    <input type="text" id="ilustrator" placeholder="Masukkan nama ilustrator disini"><br><br>  
+    
+      <hr/>
+    <div id="group-double1">
+  <label for="author">Job(author)?:</label>
+      <div id="double1">
+        <input type="text" class="input-double1" placeholder="Nama Orangnya (abaikan saja jika tidak perlu)">
+    <label for="author">Nama(Ken reito)?:</label>     
+   	<input type="text" class="job-input-double1" placeholder="Pekerjaannya (abaikan saja jika tidak perlu)">
+      </div>
+      <button id='duplicate-button' type="button" onclick="duplicateDouble()">Tambah lagi</button>
+    </div>
+    <hr/>    
+    <label for="published">Original Publisher:</label>
+    <input type="text" id="published" placeholder="Masukkan nama publisher disini"><br><br>
+  
+    <label for="sinopsis">Sinopsis:</label><br>
+    <textarea id="sinopsis" placeholder="Masukkan sinopsis disini (intinya bebas pakai spasi juga boleh)"></textarea><br><br>    
+    <label for="associated-names">Associated Names:</label>
+    <input type="text" id="associated-names" placeholder="Masukkan associated names disini"><br><br>
+    <label for="label">Label Chapter:</label>
+    <input type="text" id="label" placeholder="Masukkan label Chapter list disini"><br><br>
+    <button type="button" onclick="generateCode()">Generate Post Series</button>
+  </form>
+
+  <h2>Kode Output:</h2>
+  <textarea id="hasil" readonly></textarea><br><br>
+  <button type="button" onclick="copyCodeseries()">Copy Code Series</button>
+  <button type="button" onclick="cleanFormseries()">Clean</button>
+
+  <script>
+    function generateCode() {
+      var gambar = document.getElementById("gambar").value.trim();
+      var sinopsis = document.getElementById("sinopsis").value.trim();
+      var associatedNames = document.getElementById("associated-names").value.trim();
+      var ilustrator = document.getElementById("ilustrator").value.trim();
+       var author0 = document.getElementById("author0").value.trim();
+      var double1 = Array.from(document.getElementsByClassName("input-double1"))
+        .map(input => input.value.trim())
+        .filter(double => double !== "");
+      var jobdouble = Array.from(document.getElementsByClassName("job-input-double1"))
+        .map(input => input.value.trim())
+        .filter(jobdouble2 => jobdouble2 !== "");
+      var chapter = document.getElementById("chapter").value.trim();
+      var published = document.getElementById("published").value.trim();
+      var spoiler = document.getElementById("spoiler").value.trim();
+      var tags = document.getElementById("tags").value.trim();
+      var label = document.getElementById("label").value.trim();
+
+      var doubleCode = "";
+      for (var i = 0; i < double1.length; i++) {
+        doubleCode += `<div class="y6x11p">
+      <span class="stext">${double1[i]}</span>
+     <span class="dth">${jobdouble[i]}</span>
+        </div>`;
+      }
+
+      var code = `
+      
+<!-- [ sinopsis ] -->
+<h1 class='jcenter'>Sinopsis</h1>
+<div class="sinopsis">
+${sinopsis.split('\n').map(line => `<p>${line}</p>`).join('\n')}
+</div>
+      
+<span><!--[more]--></span>
+      
+      
+      <!-- [ Thumbnail ] -->
+<div class="separator" style="clear: both;">
+  <a href="${gambar}" style="display: block; padding: 1em 0px; text-align: center;">
+    <img alt="" border="0" data-original-height="2064" data-original-width="1460" height="200" src="${gambar}" />
+  </a>
+</div>
+<!-- [ Extra information ] -->
+<div id="extra-info">
+  <details class="y6x11p">
+    <summary class="stext">Associated Names</summary>
+    <p class="dth">${associatedNames}</p>
+  </details>
+   <div class="y6x11p"><span class="stext">Author</span>
+    <span class="dth">${author0}</span>
+  </div>
+  
+  ${doubleCode}
+  
+  <div class="y6x11p"><span class="stext">Artist</span>
+    <span class="dth">${ilustrator}</span>
+  </div>
+  
+  <div class="y6x11p"><span class="stext">Chapter</span>
+    <span class="dth">${chapter}</span>
+  </div>
+  
+  <div class="y6x11p"><span class="stext">Publisher</span>
+    <span class="dth">${published}</span>
+  </div>
+  
+  <details class="y6x11p">
+    <summary class="stext">Spoiler</summary>
+    <div class="sinopsis">
+      <p class="dth">${spoiler}</p>
+    </div>
+  </details>
+  
+  <details class="y6x11p">
+    <summary class="stext">Tags</summary>
+    <p class="dth">
+      <b>Tags[>>]</b>
+      ${tags}
+    </p>
+  </details>
+</div>
+<!-- [ Chapters List ] -->
+<div id="listItem">
+  <div class="list-judul">
+    <h3 class="post-title">${label}</h3>
+  </div>
+  <div class="searcch">
+    <input id="searchchapter" onkeyup="searchList()" placeholder="Search by Chapter Ex: 99" type="text" />
+  </div>
+  <div id="latest">
+    <script>
+      var outputDiv = 'latest',
+        label = '${label}',
+        sortby = 'date';
+      runEpList();
+    <\/script>
+  </div>
+  <div class="loading-overlay ldk" id="loadingOverlay2">
+    <div class="spinner"></div>
+    <p class="typing-text">Load..data chapter</p>
+  </div>
+</div>`;
+
+      code = code.replace(/<span>/g, "<span>").replace(/<\/span>/g, "<\/span>");
+      document.getElementById("hasil").value = code;
+    }
+
+    function duplicateDouble() {
+      var groupDouble = document.getElementById("group-double1");
+      var inputsDouble = document.getElementById("double1");
+      var clonedInputsDouble = inputsDouble.cloneNode(true);
+      var duplicateButton = document.getElementById("duplicate-button");
+
+      groupDouble.removeChild(duplicateButton);
+      groupDouble.appendChild(clonedInputsDouble);
+      groupDouble.appendChild(duplicateButton);
+    }
+
+    function copyCodeseries() {
+      var hasil = document.getElementById("hasil");
+      hasil.select();
+      hasil.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      alert("Kode berhasil disalin!");
+    }
+
+    function cleanFormseries() {
+      document.getElementById("form").reset();
+      document.getElementById("hasil").value = "";
+    }
+  </script>
+
+<hr/>
+<h2>Post Label Series</h2>
+<hr/>
+<style>
+  form {margin-bottom: 20px;}
+  label {display: block;margin-bottom: 5px;}
+    select {
+      width: 100%;
+      height: 40px;
+      resize: vertical;
+      font-size: 12px;
+      padding: 5px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+      border: 5px solid #00D3FF;
+      border-radius: 15px;
+      background-color:#FFFFFF;
+      color:#222;
+      cursor: pointer;
+    }
+    button {
+      padding: 10px 50px;
+      margin:5px 0;
+      font-size: 16px;
+      background-color: #00C7FF;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 15px;
+      border: 3px solid #00D3FF;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    textarea {
+      width: 100%;
+      height: 200px;
+      resize: vertical;
+      font-size: 14px;
+      padding: 5px;
+      box-sizing: border-box;
+      border: 3px dashed #00D3FF;
+      border-radius: 4px;
+      background-color: #f9f9f9;
+      word-spacing:10px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+    }
+     .ntf-gn{
+
+	} 
+   .ntf-lb1:after {
+	content:"pilih 1 Label";
+	background:#FF3000;
+	color:#fff;
+	padding:5px 40px;
+	float:right;
+	border-radius:50px;
+	margin:0 0 0 30px
+	} 
+	.ntf-lb2:after {
+	content:"pilih 2 label";
+	background:#FF3000;
+	color:#fff;
+	padding:5px 40px;
+	float:right;
+	border-radius:50px;
+	margin:0 0 0 30px
+	} 
+	.ntf-multi:after {
+	content:"pilih banyak label";
+	background:#FF3000;
+	color:#fff;
+	padding:5px 30px;
+	float:right;
+	border-radius:50px;
+	margin:0 0 0 30px
+	} 
+	.ntf-wajib:after {
+	content:"wajib dipilih [Series]";
+	background:#FF3000;
+	color:#fff;
+	padding:5px 40px;
+	float:right;
+	border-radius:50px;
+	margin:0 0 0 30px
+	} 
+  </style>
+  <h3 class='Jgen'>Output Teks Label Series yang diperbolehkan</h3>
+  
+  <form id="boxPilihanLabel">
+	<div>
+	<label class="ntf-lb1" for="abjad">Label Abjad:</label><br>
+      <select name="abjad">
+      </select>
+	</div>
+    <div>
+      <label class="ntf-multi" for="genre">Genre:</label><br>
+      <select name="genre" multiple>     
+      </select>
+    </div>
+    <div>
+      <label class="ntf-multi" for="genre2">Genre 2:</label><br>
+      <select name="genre2" multiple>
+      </select>
+    </div>
+    <div>
+ <label class="ntf-multi" for="lock">Label lock Postingan:</label><br>
+ 	<details><summary>informasi</summary>
+<p>(Lock Admin) = untuk Post Series</p>
+      </details>
+      <select name="lock" multiple>
+      </select>
+    </div>
+    <div>
+      <label class="ntf-lb1" for="content">Content:</label><br>
+      <select name="content" multiple>
+      </select>
+    </div>
+    <div>
+      <label class="ntf-lb1" for="other">Other badge:</label><br>
+      <select name="other">
+      </select>
+    </div>
+    <div>
+      <label class="ntf-lb1" for="format">Format:</label><br>
+      <select name="format">
+      </select>
+    </div>
+    <div>
+  <label class="ntf-multi" for="format2">Label Series & Chapter:</label><br>
+<details><summary>informasi</summary>
+<p>(Series) = untuk Series (Tidak Boleh dimasukan diPost Chapter Novel dan Manga)</p>
+<p>(Project) = untuk Project Update</p>
+<p>(Update) = untuk Update Project Update</p>
+<p>(Novel) = untuk Project Novel</p>
+<p>(Update) = Untuk Update Project Novel</p>
+<p>(Chapter) = untuk Post Chapter Manga (Tidak Boleh dimasukan diseries)</p>
+<p>(Chapter Novel) = untuk Post Chapter Novel (Tidak Boleh dimasukan diseries)</p>
+<p>(Post series) harus wajib ada label (Series)</p>
+<p>(Post Project Novel) harus wajib ada label (Series,Novel,Update)</p>
+<p>(Post Project Update) harus wajib ada label (Series,Project,Update)</p>
+<p>(Post Chapter) harus wajib ada label Chapter atau Chapter Novel </p>
+      </details>
+      <select name="format2" multiple>
+      </select>
+      </div>
+       <div>
+      <label class="ntf-lb1" for="country">Country:</label><br>
+      <select name="country">
+      </select>
+    </div>
+    <div>
+      <label class="ntf-lb1" for="status">Status:</label><br>
+      <select name="status">
+      </select>
+    </div>
+    <div>
+      <label class="ntf-lb1" for="score">Score:</label><br>
+      <select name="score">
+      </select>
+    </div>
+    <button type="button" onclick="generateText()">Generate Label</button>
+  </form>
+
+  <h2>Output Teks:</h2>
+  <textarea id="OutputLabel">
+	</textarea><br><br>
+  <button type="button" onclick="copyText()">Copy Kode Label</button>
+  <button type="button" onclick="cleanForm()">Bersihkan label</button>
+
+  <script>
+  //<![CDATA[
+    function generateText() {
+       var abjadOptions = document.getElementsByName("abjad")[0].selectedOptions;
+      var abjadValues = Array.from(abjadOptions).map(option => option.value);
+      
+      var genreOptions = document.getElementsByName("genre")[0].selectedOptions;
+      var genreValues = Array.from(genreOptions).map(option => option.value);
+
+      var genre2Options = document.getElementsByName("genre2")[0].selectedOptions;
+      var genre2Values = Array.from(genre2Options).map(option => option.value);
+
+      var demographicOptions = document.getElementsByName("lock")[0].selectedOptions;
+      var demographicValues = Array.from(demographicOptions).map(option => option.value);
+      var contentOptions = document.getElementsByName("content")[0].selectedOptions;
+      var contentValues = Array.from(contentOptions).map(option => option.value);
+
+      var otherOptions = document.getElementsByName("other")[0].selectedOptions;
+      var otherValues = Array.from(otherOptions).map(option => option.value);
+
+      var formatOptions = document.getElementsByName("format")[0].selectedOptions;
+      var formatValues = Array.from(formatOptions).map(option => option.value);
+
+      var format2Options = document.getElementsByName("format2")[0].selectedOptions;
+      var format2Values = Array.from(format2Options).map(option => option.value);
+
+      var countryOptions = document.getElementsByName("country")[0].selectedOptions;
+      var countryValues = Array.from(countryOptions).map(option => option.value);
+
+      var statusOptions = document.getElementsByName("status")[0].selectedOptions;
+      var statusValues = Array.from(statusOptions).map(option => option.value);
+
+      var scoreOptions = document.getElementsByName("score")[0].selectedOptions;
+      var scoreValues = Array.from(scoreOptions).map(option => option.value);
+
+      var outputText =
+        "" + abjadValues.join(", ") + "," +
+        "" + genreValues.join(", ") + "," +
+        "" + genre2Values.join(", ") + "," +
+        "" + demographicValues.join(", ") + "," +
+        "" + contentValues.join(", ") + "," +
+        "" + otherValues.join(", ") + "," +
+        "" + formatValues.join(", ") + "," +
+        "" + format2Values.join(", ") + "," +
+        "" + countryValues.join(", ") + "," +
+        "" + statusValues.join(", ") + "," +
+        "" + scoreValues.join(", ") + ",";
+
+      document.getElementById("OutputLabel").value = outputText;
+    }
+    function copyText() {
+      var OutputLabel = document.getElementById("OutputLabel");
+      OutputLabel.select();
+      OutputLabel.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      alert("Teks berhasil disalin! silahkan paste dilabel blogger");
+    }
+    function cleanForm() {
+      document.getElementById("boxPilihanLabel").reset();
+      document.getElementById("OutputLabel").value = "";
+    }//]]>
+  </script>
+ 
+<script>
+//<![CDATA[
+  const abjadOptions = [
+    "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "0-9"
+  ];
+  const genreOptions = [
+    "Action", "Adventure", "Comedy", "Crime", "Drama", "Fantasy", "Historical", "Horror", "Isekai", "Magical Girls", "Mecha", "Medical", "Mystery", "Philosophical", "Psychological", "Romance", "Sci-Fi", "Shoujo Ai", "Shounen Ai", "Slice of Life", "Sports", "Superhero", "Thriller", "Tragedy", "Wuxia", "Yaoi", "Yuri", "Tsundere", "Yandere", "Adaptation", "Cooking", "Harem", "Loli", "Mafia", "Magic", "Military", "Music", "Reincarnation"
+  ];
+
+  const genre2Options = [
+    "Reverse Harem", "Samurai", "School Life", "Supernatural", "Survival", "Time Travel", "Vampire", "Video Games", "Games", "Demon", "Monsters", "Martial Arts", "Virtual Reality", "Demons", "Monster Girls", "Monsters", "Police", "Shounen", "Shoujo", "Seinen", "Josei", "Mature"
+  ];
+ const lockOptions = [
+  "NSFW"
+  ];
+  const contentOption = [
+    "Ecchi", "Gore", "Sexual Violence", "Smut", "nsfw", "NSFW"
+  ];
+  const otherOptions = [
+    "Hot", "New", "Htl", "Mtl"
+  ];
+  const formatOptions = [
+    "Doujin", "WN", "LN", "Raw Novel", "Light Novel (JP)", "Web Novel (CN)", "Web Novel (JP)", "Web Novel (KR)", "Manga", "Manhua", "Manhwa", "Doujinshi", "Long Strip", "Full Color", "One Shot", "Web Comic", "Official Colored", "Color", "Webtoon"
+  ];
+  const format2Options = [
+    "Series", "Chapter Novel", "Chapter", "Update", "Novel", "Project"
+  ];
+  const countryOptions = [
+    "Jepang", "Korea", "Cina", "JP", "KR", "CN"
+  ];
+  const statusOptions = [
+    "Coming Soon", "Ongoing", "Completed", "Cancelled", "Hiatus", "Dropped", "Delay", "Drop"
+  ];
+  const scoreOptions = [
+"Score 0.5","Score 1.0","Score 1.5","Score 2.0","Score 2.5","Score 3.0","Score 3.5","Score 4.0","Score 4.5","Score 5.0","Score 5.5","Score 6.0","Score 6.5","Score 7.0","Score 7.5","Score 8.0","Score 8.5","Score 9.0","Score 9.5","Score 10.0"
+  ];
+  function addOptions(selectElement, options) {
+    options.forEach((option) => {
+      const optionElem = document.createElement("option");
+      optionElem.textContent = option;
+      optionElem.value = option;
+      selectElement.appendChild(optionElem);
+    });
+  }
+
+  const selectAbjad = document.querySelector('select[name="abjad"]');
+  const selectGenre = document.querySelector('select[name="genre"]');
+  const selectGenre2 = document.querySelector('select[name="genre2"]');
+  const selectLock = document.querySelector('select[name="lock"]');
+  const selectContent = document.querySelector('select[name="content"]');
+  const selectOther = document.querySelector('select[name="other"]');
+  const selectFormat = document.querySelector('select[name="format"]');
+  const selectFormat2 = document.querySelector('select[name="format2"]');
+  const selectCountry = document.querySelector('select[name="country"]');
+  const selectStatus = document.querySelector('select[name="status"]');
+  const selectScore = document.querySelector('select[name="score"]');
+
+  addOptions(selectAbjad, abjadOptions);
+  addOptions(selectGenre, genreOptions);
+  addOptions(selectGenre2, genre2Options);
+  addOptions(selectLock, lockOptions);
+  addOptions(selectContent, contentOption);
+  addOptions(selectOther, otherOptions);
+  addOptions(selectFormat, formatOptions);
+  addOptions(selectFormat2, format2Options);
+  addOptions(selectCountry, countryOptions);
+  addOptions(selectStatus, statusOptions);
+  addOptions(selectScore, scoreOptions);
+  //]]>
+</script>
+<hr/>
